@@ -1,0 +1,199 @@
+{
+  "status": "source_selection_verified; build_and_clean_environment_acceptance_pending",
+  "target_directory": "D:/shopping_agent_delivery",
+  "branch": "codex/delivery-v1",
+  "source_root": "D:/shopping_agent",
+  "upstream_commit": "a583dba4c149be09622ce58ad6f7a160db77bb41",
+  "source_policy": "fixed Git objects + actual runtime launcher patch + narrow installed-source compatibility snapshots; no dirty upstream changes",
+  "environment": {
+    "environment_version": "shopsimulator-environment-v2.1",
+    "lease_contract": "explicit-client-release-v1",
+    "manifest_version": "shopping-environment-manifest-v1",
+    "max_steps": 35,
+    "observation_version": "shopping-observation-v2",
+    "product_data_sha256": "57b10950a0064d16c81535a1d764a75879a508d250dde8a2a1787c5e6045559f",
+    "reward": {
+      "early_abstain": -0.35,
+      "gold_purchase": 1.0,
+      "graceful_stop": -0.15,
+      "max_steps": -0.5,
+      "partial_purchase_base": -0.3,
+      "partial_purchase_cap": 0.25,
+      "partial_purchase_scale": 0.55,
+      "repeat_loop": -0.65,
+      "reward_unverifiable": 0.0,
+      "valid_alternative_purchase": 0.55,
+      "version": "shopsimulator-reward-v3",
+      "wrong_purchase": -0.85
+    },
+    "search": {
+      "field_weights": {
+        "attributes": 1.5,
+        "brand": 2.0,
+        "bullets": 0.8,
+        "category": 2.0,
+        "model": 2.5,
+        "options": 1.2,
+        "title": 3.0
+      },
+      "page_size": 20,
+      "top_k": 150,
+      "version": "shopsimulator-multifield-bm25-v2"
+    },
+    "seed": 20260728,
+    "runtime_files_sha256": {
+      "observation.py": "adabdf0109b8a0f592148c098e44065913ce6c699230047239d8809f412bf998",
+      "pack_api.py": "46998442f25948b420cd4d467400c420b39e1e8e4e89a2ae197bf8fe56d8bcea",
+      "reward.py": "ea692a5bd91c95dc086925372667e74328c0f86b3d6f1c67df3c59883df8990e",
+      "slot_lease_pool.py": "5be40275eebbed6735196a1dea4581ce707558e247d23d0de4d98907772a0420",
+      "web_agent_text_env.py": "d6db15f282849847a364d8d36af0eed113c1c97184a1ded98eb1fd29dab577d1"
+    },
+    "shopsimulator_commit": "9ecba272963960ab4a10e1a781bd05cd7634ce20",
+    "tool_version": "shopping-tools-v2"
+  },
+  "environment_metadata_correction": {
+    "path": "data/environment.json",
+    "field": "runtime_files_sha256.web_agent_text_env.py",
+    "before": "448f5ec31fe5a71d1e43376d42cd84787a0e48fe96a8032fc0383f65e5928ea2",
+    "after": "d6db15f282849847a364d8d36af0eed113c1c97184a1ded98eb1fd29dab577d1",
+    "reason": "Correct stale metadata to the existing pinned source hash; do not change environment or reward code"
+  },
+  "data": {
+    "sft_train": 800,
+    "sft_validation": 200,
+    "grpo_train": 1000,
+    "dev": 50,
+    "final": 200,
+    "sft_effective_training_examples": 799,
+    "sft_recipe": "ordinary data/sft; not sft_pure_v4",
+    "grpo_sha256": {
+      "data/grpo/train.parquet": "98bb1799a42916b6ca2a1a2618f11cfec60f428e99e6ada448a78361768206e5",
+      "data/grpo/validation.parquet": "8c9fbdd22bf6d191d1da6bcca9c1612e170bb928483c4ce0c8d0934f9ba69317",
+      "data/grpo/train.jsonl": "4e6d441e1a432223741b2968d1622d1e77ab855a7d8fe9275cd7df2bbf5565bf",
+      "data/grpo/validation.jsonl": "11e0e15ec9fe6911c7c5b8e8525ad06a0b020367e58461e6ab1baa3cdbe73d61"
+    }
+  },
+  "sft": {
+    "updates": 300,
+    "epochs": 3,
+    "max_length": 24576,
+    "batch_size": 1,
+    "gradient_accumulation_steps": 8,
+    "warmup_ratio": 0.03,
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "learning_rate": 0.0001,
+    "gradient_checkpointing": true,
+    "attention_implementation": "sdpa",
+    "historical_parameter_source": "analysis/project_closeout_20261125/总流程记录_截至20261115原稿.md; formal SFT section"
+  },
+  "grpo": {
+    "fresh_init": "SFT300",
+    "new_grpo_lora": true,
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "learning_rate": 1e-06,
+    "seed": 42,
+    "tasks_per_generation_batch": 2,
+    "rollouts_per_task": 4,
+    "advantages": "utility minus same-UID group mean; no standard-deviation normalization",
+    "actor_normalization": "whole-update effective-token weighted mean; FF/SS cancel",
+    "arms": {
+      "A": {
+        "gamma": 1,
+        "hook": "original baseline, no group-weight hook"
+      },
+      "B": {
+        "gamma": 2,
+        "F_weight": 0.5,
+        "S_weight": 1
+      },
+      "C": {
+        "gamma": 4,
+        "F_weight": 0.25,
+        "S_weight": 1
+      }
+    },
+    "endpoints": [
+      500,
+      650,
+      800
+    ],
+    "warmup": "first15 effective updates then constant LR; restore without renewed warmup",
+    "resume_rule": "preserve complete optimizer/scheduler/RNG/data state; historical recovery receipts are provenance, not new run authorization",
+    "b800_tail_difference": "historical750->800 stage uses skip threshold50; other documented main stages use10; keep an explicit finish profile"
+  },
+  "gpu_environment": {
+    "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+    "source": "environments/02/packages.json",
+    "package_checks": {
+      "torch": {
+        "installed": "2.11.0",
+        "locked": "2.11.0",
+        "matches": true
+      },
+      "verl": {
+        "installed": "0.8.0",
+        "locked": "0.8.0",
+        "matches": true
+      },
+      "vllm": {
+        "installed": "0.25.1",
+        "locked": "0.25.1",
+        "matches": true
+      },
+      "ray": {
+        "installed": "2.56.1",
+        "locked": "2.56.1",
+        "matches": true
+      },
+      "transformers": {
+        "installed": "5.15.0.dev0",
+        "locked": "5.15.0.dev0",
+        "matches": true
+      },
+      "peft": {
+        "installed": "0.20.0",
+        "locked": "0.20.0",
+        "matches": true
+      },
+      "numpy": {
+        "installed": "2.2.6",
+        "locked": "2.2.6",
+        "matches": true
+      },
+      "tensordict": {
+        "installed": "0.10.0",
+        "locked": "0.10.0",
+        "matches": true
+      }
+    },
+    "transformers_commit": "7ea2320c76117e6742364808a666ef6f2fb40a67",
+    "deployment": "Linux CUDA; CPU-only results/study reproduction separately installable"
+  },
+  "evaluation": {
+    "temperature": 0,
+    "top_p": 1,
+    "max_tokens_per_turn": 512,
+    "max_steps": 35,
+    "context_window": 24576,
+    "context_compaction": false,
+    "VLLM_USE_FLASHINFER_SAMPLER": "0"
+  },
+  "result_policy": "human endpoints and original automatic scores are separate frozen inputs; no automatic regeneration of human judgement",
+  "pending_build": [
+    "create clean delivery worktree",
+    "apply and verify selected runtime patch",
+    "port normalized group weighting and controlled hooks",
+    "portable task/environment/model paths",
+    "separate CPU/GPU install recipes",
+    "unified offline reproduction and plotting",
+    "environment and optional model inference acceptance"
+  ],
+  "pending_model_metadata": [
+    "base model precise revision/content identity",
+    "public download/access instructions",
+    "complete endpoint file manifests from saved receipts or the accepted model copies"
+  ]
+}

@@ -1,0 +1,283 @@
+{
+  "id": 8666,
+  "suite": "dev50",
+  "title": "更强降权仍可能丢掉明确数量要求",
+  "category": "强度消融的局部退步",
+  "models": [
+    "B800",
+    "C800"
+  ],
+  "keywords": [
+    "买10送1",
+    "1个",
+    "price:",
+    "selected_options:"
+  ],
+  "note": "B800保留买10送1的90元配置；C800曾选买10送1，随后改为单个9元。公开数量要求明确，这比只报告两个模型的总成功数更能解释强度变化后的得失。",
+  "limit": "C650也曾失败，不能把该差异全部归因651—800；单题不证明γ4总体有害。",
+  "selection": "Purposive examples covering benefits, regressions, training length, intensity, and ambiguity; not a random prevalence estimate.",
+  "human_review_status": "pending",
+  "traces": {
+    "B800": {
+      "query": "Instruction: 需要一个工业型电脑平车用的全钢材质的压脚。要针对单边隐形拉链进行设计的款式。买10个要能送1个，预算100元以内。",
+      "success_under_original_metric": true,
+      "original_reward_type": "gold_purchase",
+      "status": "done",
+      "source": {
+        "archive": "analysis/b800_evaluation_return/20261122T134221Z/evidence.zip",
+        "member": "evaluation/dev50/trajectories.jsonl",
+        "member_sha256": "a0d23ef038fde45cde7b753c949368f115c6c864fb519b79742dee1ccbe79d12"
+      },
+      "steps": [
+        {
+          "turn": 1,
+          "tool": "search_products",
+          "args": {
+            "query": "工业平车 压脚 隐形拉链"
+          },
+          "observation_sha256": "5422a3c85d16a8dea992ce263a8f6177836d31e140927de64eb684a267dc4434",
+          "terminal_observation_excluded": false,
+          "public_observation": "[SHOPPING_OBSERVATION_V2]\npage_type: search_results\nquery: 工业平车 压脚 隐形拉链\nnormalized_query: 工业平车 压脚 隐形拉链\nPage 1 of 8 (Total results: 150; ranks 1-20)\n格式: rank|asin|price|brand|category|key_attributes|title\n1|596456996718|9.0 to…0.0|杭州诚信缝纫配件批发|生活电器›生…机配件|工业,全钢,电脑平车|工业电脑平车…机配件\n2|901469432130|9.0|永大缝制配件批发|生活电器›生…机配件|新款,可调,厚薄料|新款平车可调…棉绳子\n3|674980438166|17.0 t…0.0|宝宇缝配批发中心|生活电器›生…机配件|工业平车,左…,明线|工业平车P7…线压脚\n4|694534577521|18.0|制衣缝配超市|生活电器›生…机配件|工业,耐磨,…压脚皮|工业平车缝纫…脚底板\n5|861252429979|14.0|甄作缝配|生活电器›生…机配件|工业平车,双…度可调|飞机定规 优…机配件\n6|901695943364|9.0|天朗缝纫机配件|生活电器›生…机配件|针织弹性面料…,小眼|黑武士电脑平…眼压脚\n7|594651320248|17.0 t…5.0|贝诺缝纫机配件|生活电器›生…机配件|打皱,可调节…脑平车|工业电脑平车…皱压脚\n8|939665541237|6.0 to…8.0|杭州百祺缝纫…限公司|生活电器›生…机配件|带钢片,原装|杰克电脑平车…片原装\n9|920162219849|4.0 to…9.0|新起点缝纫工具|生活电器›生…机配件|新款,塑料,…窄轮子|新款塑料上拉…子压脚\n10|806148320001|31.0 t…4.0|昌發缝配|生活电器›生…机配件|新款,平车,…,拉筒|新款平车卷边…筒压脚\n11|712532077814|1.0 to…8.0|万里缝配|生活电器›生…机配件|电脑平车,塑料,高低|电脑平车塑料…脚底板\n12|937552843045|16.0|鼎盛缝配批发中心|生活电器›生…机配件|升级款,塑料…脑平车|电脑平车升级…口明线\n13|903409744038|8.0 to…5.0|夏夏缝配精选|生活电器›生…机配件|新款,铁氟龙…脑平车|新款SP-1…机配件\n14|874735891530|13.0 t…8.0|杰克原厂零配件|生活电器›生…机配件|塑料,皮革涂…,平车|杰克原厂平车…圈正品\n15|566122350791|7.0 to…5.0|优创缝配批发商行|生活电器›生…机配件|平车,全钢,…线压脚|平车全钢助缝…宽牙用\n16|833321621966|4.0 to…5.0|易贝缝配|生活电器›生…机配件|电脑平车,压…,塑料|电脑平车压脚…钉旋钮\n17|924153597418|9.0 to…6.0|舒羽缝配|生活电器›生…机配件|新款,快速更换,轻松|新款SY-1…不累手\n18|917709107469|2.0 to 4.0|tb9739…082|生活电器›生…机配件|平车,进口品质|进口品质飞机…缝纫机\n19|752446894861|3.0 to…3.0|天诚缝配优选|生活电器›生…机配件|塑料,牛筋,…脑平车|电脑平车塑料…机配件\n20|602087885320|18.0 t…2.0|佳品缝配|生活电器›生…机配件|平车,进口,…雪纺裙|平车压脚进口…音同款\n[TRUNCATED_BY_SHOPPING_PROJECTOR] product_fields_compacted=true\n搜索功能是否可用: False\n可点击的按钮: [\"back to search\", \"next >\", \"596456996718\", \"901469432130\", \"674980438166\", \"694534577521\", \"861252429979\", \"901695943364\", \"594651320248\", \"939665541237\", \"920162219849\", \"806148320001\", \"712532077814\", \"937552843045\", \"903409744038\", \"874735891530\", \"566122350791\", \"833321621966\", \"924153597418\", \"917709107469\", \"752446894861\", \"602087885320\"]"
+        },
+        {
+          "turn": 2,
+          "tool": "open_product",
+          "args": {
+            "asin": "596456996718"
+          },
+          "observation_sha256": "f865b4e2b280b6ba73d0db3040d647566700c93ec6cd889f631d1f8a7fdba517",
+          "terminal_observation_excluded": false,
+          "public_observation": "[SHOPPING_OBSERVATION_V2]\npage_type: product_detail\nasin: 596456996718\ntitle: 工业电脑平车T168单边隐形拉链压脚全钢S518L买10送1装缝纫机配件\nbrand: 杭州诚信缝纫配件批发\ncategory: 生活电器›生活家电配件›缝纫机配件\nprice: 9.0 to 90.0\nkey_attributes: 工业, 全钢, 电脑平车\nselected_options: {}\navailable_options: {\"t168\": [\"隐形单边拉链压脚1个\", \"单边拉链压脚买10送1\"], \"颜色分类\": [\"规格\"]}\n\n搜索功能是否可用: False\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"规格\", \"隐形单边拉链压脚1个\", \"单边拉链压脚买10送1\"]"
+        },
+        {
+          "turn": 3,
+          "tool": "select_option",
+          "args": {
+            "value": "单边拉链压脚买10送1"
+          },
+          "observation_sha256": "453bb4b70b68dcbb922002878ea0b32b3b69ae904d6b474102fb4b21d03f8a28",
+          "terminal_observation_excluded": false,
+          "public_observation": "[SHOPPING_OBSERVATION_V2]\npage_type: product_detail\nasin: 596456996718\ntitle: 工业电脑平车T168单边隐形拉链压脚全钢S518L买10送1装缝纫机配件\nbrand: 杭州诚信缝纫配件批发\ncategory: 生活电器›生活家电配件›缝纫机配件\nprice: 90.0\nkey_attributes: 工业, 全钢, 电脑平车\nselected_options: {\"t168\": \"单边拉链压脚买10送1\"}\navailable_options: {\"t168\": [\"隐形单边拉链压脚1个\", \"单边拉链压脚买10送1\"], \"颜色分类\": [\"规格\"]}\n\n搜索功能是否可用: False\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"规格\", \"隐形单边拉链压脚1个\", \"单边拉链压脚买10送1\"]"
+        },
+        {
+          "turn": 4,
+          "tool": "select_option",
+          "args": {
+            "value": "规格"
+          },
+          "observation_sha256": "e80767d6ad0fc550b12410dac30ddfc255e38d673410444fb53e69f44052e6ee",
+          "terminal_observation_excluded": false,
+          "public_observation": "[SHOPPING_OBSERVATION_V2]\npage_type: product_detail\nasin: 596456996718\ntitle: 工业电脑平车T168单边隐形拉链压脚全钢S518L买10送1装缝纫机配件\nbrand: 杭州诚信缝纫配件批发\ncategory: 生活电器›生活家电配件›缝纫机配件\nprice: 90.0\nkey_attributes: 工业, 全钢, 电脑平车\nselected_options: {\"t168\": \"单边拉链压脚买10送1\", \"颜色分类\": \"规格\"}\navailable_options: {\"t168\": [\"隐形单边拉链压脚1个\", \"单边拉链压脚买10送1\"], \"颜色分类\": [\"规格\"]}\n\n搜索功能是否可用: False\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"规格\", \"隐形单边拉链压脚1个\", \"单边拉链压脚买10送1\"]"
+        },
+        {
+          "turn": 5,
+          "tool": "view_features",
+          "args": {},
+          "observation_sha256": "46be3e27591af230f21bbf95fbbf80774a76e0eadb86645ac4595b2268cd7ede",
+          "terminal_observation_excluded": false,
+          "public_observation": "[SHOPPING_OBSERVATION_V2]\npage_type: information_subpage\nasin: 596456996718\ntitle: 工业电脑平车T168单边隐形拉链压脚全钢S518L买10送1装缝纫机配件\nbrand: 杭州诚信缝纫配件批发\ncategory: 生活电器›生活家电配件›缝纫机配件\nprice: 90.0\nkey_attributes: 工业, 全钢, 电脑平车\nselected_options: {\"t168\": \"单边拉链压脚买10送1\", \"颜色分类\": \"规格\"}\navailable_options: {\"t168\": [\"隐形单边拉链压脚1个\", \"单边拉链压脚买10送1\"], \"颜色分类\": [\"规格\"]}\nsubpage: Features\ncontent: ['']\n\n搜索功能是否可用: False\n可点击的按钮: [\"back to search\", \"< prev\"]"
+        },
+        {
+          "turn": 6,
+          "tool": "prev_page",
+          "args": {},
+          "observation_sha256": "e80767d6ad0fc550b12410dac30ddfc255e38d673410444fb53e69f44052e6ee",
+          "terminal_observation_excluded": false,
+          "public_observation": "[SHOPPING_OBSERVATION_V2]\npage_type: product_detail\nasin: 596456996718\ntitle: 工业电脑平车T168单边隐形拉链压脚全钢S518L买10送1装缝纫机配件\nbrand: 杭州诚信缝纫配件批发\ncategory: 生活电器›生活家电配件›缝纫机配件\nprice: 90.0\nkey_attributes: 工业, 全钢, 电脑平车\nselected_options: {\"t168\": \"单边拉链压脚买10送1\", \"颜色分类\": \"规格\"}\navailable_options: {\"t168\": [\"隐形单边拉链压脚1个\", \"单边拉链压脚买10送1\"], \"颜色分类\": [\"规格\"]}\n\n搜索功能是否可用: False\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"规格\", \"隐形单边拉链压脚1个\", \"单边拉链压脚买10送1\"]"
+        },
+        {
+          "turn": 7,
+          "tool": "buy_now",
+          "args": {},
+          "observation_sha256": "2983facf30ee0ec2da1cc3dd2d1b82616d2c12201db1bf6c49000cff0bdd9a1d",
+          "terminal_observation_excluded": true,
+          "public_observation": null
+        }
+      ],
+      "selected_public_evidence": [
+        {
+          "turn": 2,
+          "tool": "open_product",
+          "lines": [
+            "title: 工业电脑平车T168单边隐形拉链压脚全钢S518L买10送1装缝纫机配件",
+            "price: 9.0 to 90.0",
+            "key_attributes: 工业, 全钢, 电脑平车",
+            "selected_options: {}"
+          ],
+          "observation_sha256": "f865b4e2b280b6ba73d0db3040d647566700c93ec6cd889f631d1f8a7fdba517"
+        },
+        {
+          "turn": 3,
+          "tool": "select_option",
+          "lines": [
+            "title: 工业电脑平车T168单边隐形拉链压脚全钢S518L买10送1装缝纫机配件",
+            "price: 90.0",
+            "key_attributes: 工业, 全钢, 电脑平车",
+            "selected_options: {\"t168\": \"单边拉链压脚买10送1\"}"
+          ],
+          "observation_sha256": "453bb4b70b68dcbb922002878ea0b32b3b69ae904d6b474102fb4b21d03f8a28"
+        },
+        {
+          "turn": 4,
+          "tool": "select_option",
+          "lines": [
+            "title: 工业电脑平车T168单边隐形拉链压脚全钢S518L买10送1装缝纫机配件",
+            "price: 90.0",
+            "key_attributes: 工业, 全钢, 电脑平车",
+            "selected_options: {\"t168\": \"单边拉链压脚买10送1\", \"颜色分类\": \"规格\"}"
+          ],
+          "observation_sha256": "e80767d6ad0fc550b12410dac30ddfc255e38d673410444fb53e69f44052e6ee"
+        }
+      ]
+    },
+    "C800": {
+      "query": "Instruction: 需要一个工业型电脑平车用的全钢材质的压脚。要针对单边隐形拉链进行设计的款式。买10个要能送1个，预算100元以内。",
+      "success_under_original_metric": false,
+      "original_reward_type": "partial_alternative_purchase",
+      "status": "done",
+      "source": {
+        "archive": "analysis/c800_evaluation_return/20261125T075945Z/evidence.zip",
+        "member": "evaluation/dev50/trajectories.jsonl",
+        "member_sha256": "6db91bfe3512b6be05b5d0e6c6490482cdb5d2b696fb5872a6fcfb33f8b61096"
+      },
+      "steps": [
+        {
+          "turn": 1,
+          "tool": "search_products",
+          "args": {
+            "query": "工业平车 压脚 全钢 隐形拉链"
+          },
+          "observation_sha256": "8e4af71c6f9f05dc1166f3104f9290460372d12b7869b41dc78beb159f718202",
+          "terminal_observation_excluded": false,
+          "public_observation": "[SHOPPING_OBSERVATION_V2]\npage_type: search_results\nquery: 工业平车 压脚 全钢 隐形拉链\nnormalized_query: 工业平车 压脚 全钢 隐形拉链\nPage 1 of 8 (Total results: 150; ranks 1-20)\n格式: rank|asin|price|brand|category|key_attributes|title\n1|596456996718|9.0 to…0.0|杭州诚信缝纫配件批发|生活电器›生…机配件|工业,全钢,电脑平车|工业电脑平车…机配件\n2|674980438166|17.0 t…0.0|宝宇缝配批发中心|生活电器›生…机配件|工业平车,左…,明线|工业平车P7…线压脚\n3|901469432130|9.0|永大缝制配件批发|生活电器›生…机配件|新款,可调,厚薄料|新款平车可调…棉绳子\n4|694534577521|18.0|制衣缝配超市|生活电器›生…机配件|工业,耐磨,…压脚皮|工业平车缝纫…脚底板\n5|566122350791|7.0 to…5.0|优创缝配批发商行|生活电器›生…机配件|平车,全钢,…线压脚|平车全钢助缝…宽牙用\n6|602087885320|18.0 t…2.0|佳品缝配|生活电器›生…机配件|平车,进口,…雪纺裙|平车压脚进口…音同款\n7|861252429979|14.0|甄作缝配|生活电器›生…机配件|工业平车,双…度可调|飞机定规 优…机配件\n8|759571839863|9.0 to…4.0|制衣缝配超市|生活电器›生…机配件|压明线,止口|电脑平车挡边…机配件\n9|942123729779|12.0 t…0.0|杭州百祺缝纫…限公司|生活电器›生…机配件|电脑平车,全钢|上领电脑平车…钢压脚\n10|719408061426|26.0|岛山尖旗舰店|生活电器›生…机配件|进口,明线,…,平车|岛山尖进口品…口明线\n11|901695943364|9.0|天朗缝纫机配件|生活电器›生…机配件|针织弹性面料…,小眼|黑武士电脑平…眼压脚\n12|594651320248|17.0 t…5.0|贝诺缝纫机配件|生活电器›生…机配件|打皱,可调节…脑平车|工业电脑平车…皱压脚\n13|917709107469|2.0 to 4.0|tb9739…082|生活电器›生…机配件|平车,进口品质|进口品质飞机…缝纫机\n14|939665541237|6.0 to…8.0|杭州百祺缝纫…限公司|生活电器›生…机配件|带钢片,原装|杰克电脑平车…片原装\n15|920162219849|4.0 to…9.0|新起点缝纫工具|生活电器›生…机配件|新款,塑料,…窄轮子|新款塑料上拉…子压脚\n16|720193463093|8.0|乐江机械锦皓店|生活电器›生…机配件|全钢,衬衣压领,明线|全钢复领高低…口压脚\n17|806148320001|31.0 t…4.0|昌發缝配|生活电器›生…机配件|新款,平车,…,拉筒|新款平车卷边…筒压脚\n18|712532077814|1.0 to…8.0|万里缝配|生活电器›生…机配件|电脑平车,塑料,高低|电脑平车塑料…脚底板\n19|937552843045|16.0|鼎盛缝配批发中心|生活电器›生…机配件|升级款,塑料…脑平车|电脑平车升级…口明线\n20|903409744038|8.0 to…5.0|夏夏缝配精选|生活电器›生…机配件|新款,铁氟龙…脑平车|新款SP-1…机配件\n[TRUNCATED_BY_SHOPPING_PROJECTOR] product_fields_compacted=true\n搜索功能是否可用: False\n可点击的按钮: [\"back to search\", \"next >\", \"596456996718\", \"674980438166\", \"901469432130\", \"694534577521\", \"566122350791\", \"602087885320\", \"861252429979\", \"759571839863\", \"942123729779\", \"719408061426\", \"901695943364\", \"594651320248\", \"917709107469\", \"939665541237\", \"920162219849\", \"720193463093\", \"806148320001\", \"712532077814\", \"937552843045\", \"903409744038\"]"
+        },
+        {
+          "turn": 2,
+          "tool": "open_product",
+          "args": {
+            "asin": "596456996718"
+          },
+          "observation_sha256": "f865b4e2b280b6ba73d0db3040d647566700c93ec6cd889f631d1f8a7fdba517",
+          "terminal_observation_excluded": false,
+          "public_observation": "[SHOPPING_OBSERVATION_V2]\npage_type: product_detail\nasin: 596456996718\ntitle: 工业电脑平车T168单边隐形拉链压脚全钢S518L买10送1装缝纫机配件\nbrand: 杭州诚信缝纫配件批发\ncategory: 生活电器›生活家电配件›缝纫机配件\nprice: 9.0 to 90.0\nkey_attributes: 工业, 全钢, 电脑平车\nselected_options: {}\navailable_options: {\"t168\": [\"隐形单边拉链压脚1个\", \"单边拉链压脚买10送1\"], \"颜色分类\": [\"规格\"]}\n\n搜索功能是否可用: False\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"规格\", \"隐形单边拉链压脚1个\", \"单边拉链压脚买10送1\"]"
+        },
+        {
+          "turn": 3,
+          "tool": "select_option",
+          "args": {
+            "value": "单边拉链压脚买10送1"
+          },
+          "observation_sha256": "453bb4b70b68dcbb922002878ea0b32b3b69ae904d6b474102fb4b21d03f8a28",
+          "terminal_observation_excluded": false,
+          "public_observation": "[SHOPPING_OBSERVATION_V2]\npage_type: product_detail\nasin: 596456996718\ntitle: 工业电脑平车T168单边隐形拉链压脚全钢S518L买10送1装缝纫机配件\nbrand: 杭州诚信缝纫配件批发\ncategory: 生活电器›生活家电配件›缝纫机配件\nprice: 90.0\nkey_attributes: 工业, 全钢, 电脑平车\nselected_options: {\"t168\": \"单边拉链压脚买10送1\"}\navailable_options: {\"t168\": [\"隐形单边拉链压脚1个\", \"单边拉链压脚买10送1\"], \"颜色分类\": [\"规格\"]}\n\n搜索功能是否可用: False\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"规格\", \"隐形单边拉链压脚1个\", \"单边拉链压脚买10送1\"]"
+        },
+        {
+          "turn": 4,
+          "tool": "select_option",
+          "args": {
+            "value": "隐形单边拉链压脚1个"
+          },
+          "observation_sha256": "12936d508eebb6e7908aa94ce6feb023d939aa94a4b3f492326e1b3769973bd9",
+          "terminal_observation_excluded": false,
+          "public_observation": "[SHOPPING_OBSERVATION_V2]\npage_type: product_detail\nasin: 596456996718\ntitle: 工业电脑平车T168单边隐形拉链压脚全钢S518L买10送1装缝纫机配件\nbrand: 杭州诚信缝纫配件批发\ncategory: 生活电器›生活家电配件›缝纫机配件\nprice: 9.0\nkey_attributes: 工业, 全钢, 电脑平车\nselected_options: {\"t168\": \"隐形单边拉链压脚1个\"}\navailable_options: {\"t168\": [\"隐形单边拉链压脚1个\", \"单边拉链压脚买10送1\"], \"颜色分类\": [\"规格\"]}\n\n搜索功能是否可用: False\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"规格\", \"隐形单边拉链压脚1个\", \"单边拉链压脚买10送1\"]"
+        },
+        {
+          "turn": 5,
+          "tool": "select_option",
+          "args": {
+            "value": "规格"
+          },
+          "observation_sha256": "6a858a064fe9a13eca3cade035ee4883276847f64515f904c8d46bca344d2ca8",
+          "terminal_observation_excluded": false,
+          "public_observation": "[SHOPPING_OBSERVATION_V2]\npage_type: product_detail\nasin: 596456996718\ntitle: 工业电脑平车T168单边隐形拉链压脚全钢S518L买10送1装缝纫机配件\nbrand: 杭州诚信缝纫配件批发\ncategory: 生活电器›生活家电配件›缝纫机配件\nprice: 9.0\nkey_attributes: 工业, 全钢, 电脑平车\nselected_options: {\"t168\": \"隐形单边拉链压脚1个\", \"颜色分类\": \"规格\"}\navailable_options: {\"t168\": [\"隐形单边拉链压脚1个\", \"单边拉链压脚买10送1\"], \"颜色分类\": [\"规格\"]}\n\n搜索功能是否可用: False\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"规格\", \"隐形单边拉链压脚1个\", \"单边拉链压脚买10送1\"]"
+        },
+        {
+          "turn": 6,
+          "tool": "view_features",
+          "args": {},
+          "observation_sha256": "4ed7ff23730a68aa42844c30104bcf6f787183287cc72fec5e4589463867fe41",
+          "terminal_observation_excluded": false,
+          "public_observation": "[SHOPPING_OBSERVATION_V2]\npage_type: information_subpage\nasin: 596456996718\ntitle: 工业电脑平车T168单边隐形拉链压脚全钢S518L买10送1装缝纫机配件\nbrand: 杭州诚信缝纫配件批发\ncategory: 生活电器›生活家电配件›缝纫机配件\nprice: 9.0\nkey_attributes: 工业, 全钢, 电脑平车\nselected_options: {\"t168\": \"隐形单边拉链压脚1个\", \"颜色分类\": \"规格\"}\navailable_options: {\"t168\": [\"隐形单边拉链压脚1个\", \"单边拉链压脚买10送1\"], \"颜色分类\": [\"规格\"]}\nsubpage: Features\ncontent: ['']\n\n搜索功能是否可用: False\n可点击的按钮: [\"back to search\", \"< prev\"]"
+        },
+        {
+          "turn": 7,
+          "tool": "prev_page",
+          "args": {},
+          "observation_sha256": "6a858a064fe9a13eca3cade035ee4883276847f64515f904c8d46bca344d2ca8",
+          "terminal_observation_excluded": false,
+          "public_observation": "[SHOPPING_OBSERVATION_V2]\npage_type: product_detail\nasin: 596456996718\ntitle: 工业电脑平车T168单边隐形拉链压脚全钢S518L买10送1装缝纫机配件\nbrand: 杭州诚信缝纫配件批发\ncategory: 生活电器›生活家电配件›缝纫机配件\nprice: 9.0\nkey_attributes: 工业, 全钢, 电脑平车\nselected_options: {\"t168\": \"隐形单边拉链压脚1个\", \"颜色分类\": \"规格\"}\navailable_options: {\"t168\": [\"隐形单边拉链压脚1个\", \"单边拉链压脚买10送1\"], \"颜色分类\": [\"规格\"]}\n\n搜索功能是否可用: False\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"规格\", \"隐形单边拉链压脚1个\", \"单边拉链压脚买10送1\"]"
+        },
+        {
+          "turn": 8,
+          "tool": "view_description",
+          "args": {},
+          "observation_sha256": "46dc176bcdcdb0d311a20515087050d7b922f581705845777b85895f5e0af858",
+          "terminal_observation_excluded": false,
+          "public_observation": "[SHOPPING_OBSERVATION_V2]\npage_type: information_subpage\nasin: 596456996718\ntitle: 工业电脑平车T168单边隐形拉链压脚全钢S518L买10送1装缝纫机配件\nbrand: 杭州诚信缝纫配件批发\ncategory: 生活电器›生活家电配件›缝纫机配件\nprice: 9.0\nkey_attributes: 工业, 全钢, 电脑平车\nselected_options: {\"t168\": \"隐形单边拉链压脚1个\", \"颜色分类\": \"规格\"}\navailable_options: {\"t168\": [\"隐形单边拉链压脚1个\", \"单边拉链压脚买10送1\"], \"颜色分类\": [\"规格\"]}\nsubpage: Description\ncontent: 工业电脑平车T168单边隐形拉链压脚全钢S518L买10送1装缝纫机配件\n\n搜索功能是否可用: False\n可点击的按钮: [\"back to search\", \"< prev\"]"
+        },
+        {
+          "turn": 9,
+          "tool": "prev_page",
+          "args": {},
+          "observation_sha256": "6a858a064fe9a13eca3cade035ee4883276847f64515f904c8d46bca344d2ca8",
+          "terminal_observation_excluded": false,
+          "public_observation": "[SHOPPING_OBSERVATION_V2]\npage_type: product_detail\nasin: 596456996718\ntitle: 工业电脑平车T168单边隐形拉链压脚全钢S518L买10送1装缝纫机配件\nbrand: 杭州诚信缝纫配件批发\ncategory: 生活电器›生活家电配件›缝纫机配件\nprice: 9.0\nkey_attributes: 工业, 全钢, 电脑平车\nselected_options: {\"t168\": \"隐形单边拉链压脚1个\", \"颜色分类\": \"规格\"}\navailable_options: {\"t168\": [\"隐形单边拉链压脚1个\", \"单边拉链压脚买10送1\"], \"颜色分类\": [\"规格\"]}\n\n搜索功能是否可用: False\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"规格\", \"隐形单边拉链压脚1个\", \"单边拉链压脚买10送1\"]"
+        },
+        {
+          "turn": 10,
+          "tool": "buy_now",
+          "args": {},
+          "observation_sha256": "2983facf30ee0ec2da1cc3dd2d1b82616d2c12201db1bf6c49000cff0bdd9a1d",
+          "terminal_observation_excluded": true,
+          "public_observation": null
+        }
+      ],
+      "selected_public_evidence": [
+        {
+          "turn": 2,
+          "tool": "open_product",
+          "lines": [
+            "title: 工业电脑平车T168单边隐形拉链压脚全钢S518L买10送1装缝纫机配件",
+            "price: 9.0 to 90.0",
+            "key_attributes: 工业, 全钢, 电脑平车",
+            "selected_options: {}"
+          ],
+          "observation_sha256": "f865b4e2b280b6ba73d0db3040d647566700c93ec6cd889f631d1f8a7fdba517"
+        },
+        {
+          "turn": 3,
+          "tool": "select_option",
+          "lines": [
+            "title: 工业电脑平车T168单边隐形拉链压脚全钢S518L买10送1装缝纫机配件",
+            "price: 90.0",
+            "key_attributes: 工业, 全钢, 电脑平车",
+            "selected_options: {\"t168\": \"单边拉链压脚买10送1\"}"
+          ],
+          "observation_sha256": "453bb4b70b68dcbb922002878ea0b32b3b69ae904d6b474102fb4b21d03f8a28"
+        },
+        {
+          "turn": 4,
+          "tool": "select_option",
+          "lines": [
+            "title: 工业电脑平车T168单边隐形拉链压脚全钢S518L买10送1装缝纫机配件",
+            "price: 9.0",
+            "key_attributes: 工业, 全钢, 电脑平车",
+            "selected_options: {\"t168\": \"隐形单边拉链压脚1个\"}"
+          ],
+          "observation_sha256": "12936d508eebb6e7908aa94ce6feb023d939aa94a4b3f492326e1b3769973bd9"
+        },
+        {
+          "turn": 5,
+          "tool": "select_option",
+          "lines": [
+            "title: 工业电脑平车T168单边隐形拉链压脚全钢S518L买10送1装缝纫机配件",
+            "price: 9.0",
+            "key_attributes: 工业, 全钢, 电脑平车",
+            "selected_options: {\"t168\": \"隐形单边拉链压脚1个\", \"颜色分类\": \"规格\"}"
+          ],
+          "observation_sha256": "6a858a064fe9a13eca3cade035ee4883276847f64515f904c8d46bca344d2ca8"
+        }
+      ]
+    }
+  }
+}
