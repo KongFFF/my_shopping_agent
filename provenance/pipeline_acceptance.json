@@ -1,0 +1,100 @@
+{
+  "date": "2026-11-30",
+  "independent_cpu_environment": {
+    "prefix": "D:\\shopping_agent_delivery\\.venv-cpu",
+    "torch": false,
+    "numpy": false
+  },
+  "checks": [
+    {
+      "command": [
+        "scripts/delivery.py",
+        "verify"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "scripts/delivery.py",
+        "results",
+        "--output",
+        "outputs/isolated_cpu_results_20261130"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "scripts/delivery.py",
+        "studies",
+        "--output",
+        "outputs/isolated_cpu_studies_20261130"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "scripts/pipeline.py",
+        "train",
+        "--stage",
+        "grpo",
+        "--arm",
+        "C",
+        "--model",
+        "assets/models/sft300",
+        "--output",
+        "outputs/plan_only_c500"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "scripts/pipeline.py",
+        "export",
+        "--kind",
+        "grpo",
+        "--checkpoint",
+        "assets/models/b800/global_step_800",
+        "--base-model",
+        "assets/models/sft300",
+        "--output",
+        "outputs/plan_only_export"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "scripts/pipeline.py",
+        "evaluate",
+        "--suite",
+        "final200",
+        "--output",
+        "outputs/plan_only_final"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "scripts/pipeline.py",
+        "install",
+        "--profile",
+        "gpu"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "scripts/pipeline.py",
+        "install",
+        "--profile",
+        "environment"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "method_and_pipeline_tests": 13,
+  "status": "passed",
+  "plan_only_created_no_run_directories": true,
+  "presentation_local_links_checked": 132,
+  "broken_links": 0,
+  "GPU_install_training_export_evaluation_executed": false
+}

@@ -1,7 +1,11 @@
-# 当前构建与验收范围
+# 当前验收范围
 
-已落盘固定源码、实际启动器补丁、方法公共API、数据、研究输入包及脱离A的离线入口。
+标准库离线复算、统一安装计划、SFT/GRPO训练计划、完整恢复校验、两阶段导出、环境/模型服务和Dev50/Final200入口已实现。
 
-当前命令支持verify、results、studies；方法数值/梯度测试另需torch。完整训练/导出/评测统一入口和独立安装环境验收属于下一阶段；不将vendor中的历史脚本描述为已经完成统一部署。模型权重外置，访问方式与尚未填写的元数据见assets/models.json。
+已经执行：独立无第三方包CPU环境安装、资产校验、人工结果复算、两项研究精确复算；CPU方法与流水线测试。
 
-本轮实际验收：[记录](../provenance/acceptance.json)。两项研究的科学结果与冻结参考精确一致，4项CPU方法测试通过；没有在新环境安装依赖或执行GPU流程。
+尚未执行：Linux CUDA依赖实际安装、GPU/FSDP真实更新、权重导出合并、模型服务及完整模型评测。CPU测试不替代这些集成验收。
+
+[安装](installation.md) · [运行](running.md) · [首轮验收](../provenance/acceptance.json)
+
+本阶段独立CPU环境与统一入口验收：[13项测试及操作计划](../provenance/pipeline_acceptance.json)。[首轮验收](../provenance/acceptance.json)保留初始构建时的执行记录。

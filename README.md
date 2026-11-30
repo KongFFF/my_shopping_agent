@@ -2,7 +2,7 @@
 
 完成Qwen3.5-2B的SFT/GRPO复现，研究全失败组比较信号与更新贡献分配。γ=2在500步两项人工成功率各高于原GRPO 2个百分点；B800购买可接受率80.0%，比同端点原GRPO高2个百分点。更强降权没有进一步改善。
 
-[最终实验报告](docs/最终实验报告.md) · [实验条件](docs/experiment_conditions.md) · [构建状态](docs/build_status.md)
+[最终实验报告](docs/最终实验报告.md) · [实验条件](docs/experiment_conditions.md) · [安装说明](docs/installation.md) · [统一运行入口](docs/running.md) · [验收范围](docs/build_status.md)
 
 ## 当前可执行的复现
 
@@ -38,3 +38,7 @@ python scripts/test_method.py
 环境、基础Harness与Reward v3来自[YYHDBL/shopping-grpo-longhorizon](https://github.com/YYHDBL/shopping-grpo-longhorizon)，固定提交a583dba4c149be09622ce58ad6f7a160db77bb41。本项目贡献是复现、成功参照组重加权实现、强度/训练端点比较及两项信号研究；第三方来源和源码文件头保留。
 
 Windows/Anaconda的测试入口只对测试子进程设置MKL顺序线程层，避免重复OpenMP库；不使用允许重复库的绕过开关。
+
+## 安装、训练、导出和评测
+
+统一入口：`python scripts/pipeline.py --help`。默认打印计划；明确追加`--execute`才实际运行。完整说明见上方安装和运行文档。独立标准库CPU环境已实际验收，方法与操作流水线13项CPU测试通过。GPU执行使用独立Linux CUDA环境；本轮没有启动训练、权重合并或完整评测。
