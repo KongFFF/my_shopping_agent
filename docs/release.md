@@ -29,7 +29,7 @@ python scripts/delivery.py results
 python scripts/delivery.py studies --output outputs/studies_run1
 ```
 
-访问权限沿用原仓库设置。通过标签检出可能处于detached HEAD，适合固定版本复核；持续开发使用交付分支。仓库默认分支未更换，浏览时请选择`codex/delivery-v1`或本标签。
+访问权限沿用原仓库设置。通过标签检出可能处于detached HEAD，适合固定版本复核；持续开发使用正式`delivery`分支，仓库默认分支已切换为`delivery`。旧`main`保留历史说明；`codex/delivery-v1`保留最初交付工作分支，固定标签不移动。
 
 ## 以后补做的检查
 

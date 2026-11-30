@@ -6,6 +6,8 @@
 
 [最终实验报告](docs/最终实验报告.md) · [实验条件](docs/experiment_conditions.md) · [安装说明](docs/installation.md) · [统一运行入口](docs/running.md) · [验收范围](docs/build_status.md)
 
+当前默认交付分支为`delivery`；旧`main`仅保留研究历史。[旧main归档快照](https://github.com/KongFFF/my_shopping_agent/tree/archive-main-before-delivery-20261130)保留原始内容，固定复核仍可选择`v0.1.0-offline`标签。
+
 ## 当前可执行的复现
 
 在本目录使用Python 3.10以上，无需GPU、模型或API凭据：
