@@ -9,3 +9,5 @@
 [安装](installation.md) · [运行](running.md) · [首轮验收](../provenance/acceptance.json)
 
 本阶段独立CPU环境与统一入口验收：[13项测试及操作计划](../provenance/pipeline_acceptance.json)。[首轮验收](../provenance/acceptance.json)保留初始构建时的执行记录。
+
+发布收尾：按作者指示跳过真实环境及GPU验收，作为`v0.1.0-offline`发布。参见[发布说明](release.md)、[模型分发范围](models.md)。

@@ -1,5 +1,7 @@
 # 购物Agent：成功参照组重加权
 
+**v0.1.0-offline：代码与离线复算交付。** 微调权重暂不公开分发，GPU实机验收按资源安排后补。[发布说明](docs/release.md) · [模型获取说明](docs/models.md)
+
 完成Qwen3.5-2B的SFT/GRPO复现，研究全失败组比较信号与更新贡献分配。γ=2在500步两项人工成功率各高于原GRPO 2个百分点；B800购买可接受率80.0%，比同端点原GRPO高2个百分点。更强降权没有进一步改善。
 
 [最终实验报告](docs/最终实验报告.md) · [实验条件](docs/experiment_conditions.md) · [安装说明](docs/installation.md) · [统一运行入口](docs/running.md) · [验收范围](docs/build_status.md)

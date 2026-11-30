@@ -47,7 +47,7 @@ python scripts/pipeline.py environment --action serve --port 5700 --execute
 
 ## 资产与执行边界
 
-模型根据[模型目录](../assets/models.json)手动放入本地。历史SFT300使用文件级哈希核验；新训练SFT300通过本流水线生成的身份收据绑定。云盘已验收端点继续有效，未提供的公开下载URL或基座精确revision不由脚本猜测。
+本次不公开微调权重；公开基座、从头训练与已有权重的放置见[模型获取说明](models.md)。已持有模型时按[模型目录](../assets/models.json)手动放入本地。历史SFT300使用文件级哈希核验；新训练SFT300通过本流水线生成的身份收据绑定。云盘已验收端点继续有效，未提供的公开下载URL或基座精确revision不由脚本猜测。
 
 原实验使用单张约96GiB显存的RTX PRO 6000 Blackwell，SFT峰值约74.4GiB。本轮已验证独立CPU环境与操作计划；Linux CUDA依赖安装、真实模型导出、训练与推理尚未在本轮执行。历史锁和兼容源码已提供，GPU可执行流程仍需要目标机器验收。
 
